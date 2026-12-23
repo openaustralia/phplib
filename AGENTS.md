@@ -29,8 +29,8 @@ There are no tests here; the only cross-repo verification is twfy's own test job
 ## Gotchas
 
 - **Changes here can silently break twfy.** The consuming includes are few and specific (`auth.php`, `rabx.php` and
-  `tracking.php` from twfy's `page.php`) - check twfy before renaming or changing signatures. Note
-  twfy requires `phplib/tracking.php`, which does not currently exist in this checkout.
+  `tracking.php` from twfy's `page.php`) - check twfy before renaming or changing signatures. Note that twfy's
+  `page.php` requires `phplib/tracking.php` only when `OPTION_TRACKING` is set, and that file is not in this repository.
 - `composer.json` declares the name `openaustralia/twfy` (a leftover collision with the twfy repo's own package
   name) and `phpcs.xml` excludes directories that no longer exist. Licence is AGPL-3.0-or-later; the README
   documents the history of the earlier incorrect BSD-3-Clause declaration.
@@ -68,4 +68,4 @@ See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
-Single-context: one `CONTEXT.md` and one `docs/adr/` at the root, both created lazily. See `docs/agents/domain.md`.
+Single-context: one `GLOSSARY.md` and one `docs/adr/` at the root, both created lazily. See `docs/agents/domain.md`.
