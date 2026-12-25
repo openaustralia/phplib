@@ -8,8 +8,7 @@
 /**
  * @file
  * auth.php:
- * Authentication code (originally written for PledgeBank).  Token related
- * code.
+ * Authentication code (originally written for PledgeBank).
  *
  * Copyright (c) 2005 UK Citizens Online Democracy. All rights reserved.
  * Email: francis@mysociety.org; WWW: http://www.mysociety.org/
@@ -17,21 +16,6 @@
  * $Id: auth.php,v 1.10 2008-12-01 13:46:50 matthew Exp $
  *
  */
-
-require_once dirname(__FILE__) . '/random.php';
-require_once dirname(__FILE__) . '/BaseN.php';
-
-/**
- * auth_ab64_encode DATA
- * Return an encoding of DATA, using email-client-friendly characters;
- * specifically the encoded data match /^[0-9A-Za-z]+$/) excluding O0I1l.
- * Used by: twfy's www/docs/api/key.php, to make API keys.
- */
-function auth_ab64_encode($i) {
-    $t = basen_encodefast(57, $i);
-    $t = str_replace(['O', '0', '1', 'I', 'l'], ['5', '6', '7', '8', '9'], $t);
-    return $t;
-}
 
 /**
  * auth_verify_with_shared_secret ITEM SECRET SIGNATURE
